@@ -428,5 +428,5 @@ export function irsStatusHref(): string {
   return `https://projects.propublica.org/nonprofits/organizations/${digits}`
 }
 
-/** The charity these policies speak for. `siteConfig` still holds Free For Charity's own details. */
+/** The charity these policies speak for. `siteConfig` still holds the supporting organization's details. */
 export const charityName = 'NWI Avenged Fastpitch'
