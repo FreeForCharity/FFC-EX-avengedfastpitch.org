@@ -19,6 +19,20 @@ test('an unknown address leads back home', async ({ page }) => {
   await expect(page.locator('#ffc-standard-footer')).toHaveCount(1)
 })
 
+test('an unknown deep address keeps its styling', async ({ page }) => {
+  await page.goto('/no/such/page/')
+  await expect(page.locator('#ffc-standard-footer')).toHaveCSS(
+    'background-color',
+    'rgb(255, 255, 255)'
+  )
+  const relative = await page.evaluate(() =>
+    [...document.querySelectorAll('[href],[src]')]
+      .map((el) => el.getAttribute('href') ?? el.getAttribute('src') ?? '')
+      .filter((address) => address.startsWith('.'))
+  )
+  expect(relative).toEqual([])
+})
+
 test('added pages show their text on white', async ({ page }) => {
   for (const path of ['/privacy-policy/', '/team-login/']) {
     await page.goto(path)
