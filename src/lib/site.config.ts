@@ -205,7 +205,7 @@ export const siteConfig: SiteConfig = {
     'Join us as we empower athletes to excel both on and off the field, fostering a community of passion, dedication, and sportsmanship.',
   shortDescription:
     'Join us as we empower athletes to excel both on and off the field, fostering a community of passion, dedication, and sportsmanship.',
-  url: 'https://freeforcharity.github.io',
+  url: 'https://avengedfastpitch.org',
   twitterHandle: '',
   contactEmail: '',
   keywords: ['Avenged Fastpitch'],

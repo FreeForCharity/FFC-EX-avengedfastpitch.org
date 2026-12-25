@@ -90,7 +90,7 @@ export default function PrivacyPolicy() {
           <h3 className={h3}>3.3. Other Companies</h3>
           <p className={p}>
             This website has no comments, user accounts, file uploads or online payments. The Team
-            Login page says where team members sign in; this website never asks for a password.
+            Login page has no sign-in; this website never asks for a password.
           </p>
           <p className={p}>
             Links to Facebook and other sites take you to places with their own privacy practices.

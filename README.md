@@ -11,10 +11,9 @@ A focused Next.js template that gives nonprofit websites a professional footer, 
 The "Manage this site" link in the website footer points here. Anyone on the charity's team who
 wants to change the website starts with this section.
 
-> **This is a copy.** avengedfastpitch.org still runs on WordPress. This repository holds a copy of
-> its public pages, taken on December 25, 2026 and shown at
-> <https://freeforcharity.github.io/FFC-EX-avengedfastpitch.org/index.html>. A change made here does
-> not change avengedfastpitch.org. Team accounts and photo uploads are not part of the copy.
+> **This is the live website.** <https://avengedfastpitch.org/> is published from this repository: a
+> change merged here changes the site. It replaced a WordPress site, whose public pages were copied on
+> December 25, 2026. Team accounts and photo uploads did not move.
 > The schedule shows the day of the copy until the team's free GameChanger scoreboard widget is added:
 > its `widgetId` goes in `public/ffc-schedule.js`, and Home and Schedule then update by themselves.
 
@@ -211,7 +210,7 @@ See [TESTING.md](./TESTING.md) for the full testing guide.
 
 ## Deployment
 
-- **This copy**: [freeforcharity.github.io/FFC-EX-avengedfastpitch.org](https://freeforcharity.github.io/FFC-EX-avengedfastpitch.org/index.html)
+- **Live site**: [avengedfastpitch.org](https://avengedfastpitch.org/)
 - **GitHub Pages**: Automated via GitHub Actions on push to `main`
 - **Static export**: `output: 'export'` in `next.config.ts`
 
