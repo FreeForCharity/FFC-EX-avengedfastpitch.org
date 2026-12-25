@@ -19,14 +19,18 @@ const page = readFileSync(
 const home = readFileSync(join(outDir, 'index.html'), 'utf8')
 const strip = /<footer id="ffc-standard-footer"[\s\S]*(?=<\/body>)/.exec(home)
 if (!strip) throw new Error('ffc-not-found: the home page has no Free For Charity footer')
-// The page behind it is near black, so the grey links need a light strip.
-const footer = strip[0].replace(/style="/, 'style="background:#fff;')
+// The page behind it is near black, so the grey links need a light strip. The
+// strip's own colour matching would paint it near black again, so leave it out.
+const footer = strip[0]
+  .replace(/style="/, `style="background:#fff;font-family:'Poppins',Arial,sans-serif;`)
+  .replace(/<script id="ffc-brand-match">[\s\S]*?<\/script>/, '')
 const html = page
   .replace('</body>', () => `${footer}</body>`)
   .replace(
-    /\b(href|src)="(?![a-z]+:|#|\/)(?:\.\/)?([^"]*)"/g,
-    (_, attr, path) => `${attr}="${base}${path}"`
+    /\b(href|src)=(["'])(?![a-z]+:|#|\/)(?:\.\/)?([^"']*)\2/g,
+    (_, attr, quote, path) => `${attr}=${quote}${base}${path}${quote}`
   )
+  .replace(/url\((["']?)\.\//g, (_, quote) => `url(${quote}${base}`)
 for (const file of [join(outDir, '404.html'), join(outDir, '404', 'index.html')]) {
   if (existsSync(dirname(file))) writeFileSync(file, html)
 }
