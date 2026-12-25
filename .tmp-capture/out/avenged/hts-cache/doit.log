@@ -1,0 +1,8 @@
+https://avengedfastpitch.org/ https://avengedfastpitch.org/construction/ https://avengedfastpitch.org/media/ https://avengedfastpitch.org/about/ https://avengedfastpitch.org/fundraisers/ https://avengedfastpitch.org/schedule/ https://avengedfastpitch.org/sponsors/ https://avengedfastpitch.org/volunteers/ https://avengedfastpitch.org/players/ https://avengedfastpitch.org/coaches/ https://avengedfastpitch.org/contact/ https://avengedfastpitch.org/layout_category/player/ -O /home/runner/work/FFC-EX-avengedfastpitch.org/FFC-EX-avengedfastpitch.org/out/avenged -w -n -%e0 -r8 -c6 -T30 -R1 -A50000000 -s0 -%! -@i4 -F "Mozilla/5.0 (FFC static-clone bot; +https://freeforcharity.org)" -%v -* +avengedfastpitch.org/* +*.gstatic.com/* +fonts.googleapis.com/* +fonts.gstatic.com/* -avengedfastpitch.org/wp-json/* -avengedfastpitch.org/xmlrpc* -*/feed/* -*/comments/feed/* -*/wp-json/* -*/action_* -*/cat_ids_* -*/tag_ids_* -*/exact_date* -*?ical=* -*&ical=* -*?tribe-bar-date=* -*&tribe-bar-date=* -*?eventDisplay=* -*&eventDisplay=* +avengedfastpitch.org/wp-content/uploads/*
+File generated automatically on Fri, 25 Dec 2026 02:51:08, do NOT edit
+
+To update a mirror, just launch httrack without any parameters
+The existing cache will be used (and modified)
+To have other options, retype all parameters and launch HTTrack
+To continue an interrupted mirror, just launch httrack without any parameters
+

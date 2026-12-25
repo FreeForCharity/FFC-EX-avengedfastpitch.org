@@ -1,0 +1,27 @@
+{
+  "domain": "avengedfastpitch.org",
+  "siteRoot": "/home/runner/work/FFC-EX-avengedfastpitch.org/FFC-EX-avengedfastpitch.org/out/avenged/avengedfastpitch.org",
+  "timedOut": false,
+  "htmlPages": 32,
+  "localizedImages": 35,
+  "totalMB": 9.8,
+  "localizedInPlace": 15,
+  "srcsetAttributes": 21,
+  "srcsetAttributesRebuilt": 21,
+  "srcsetPagesRefetched": 11,
+  "srcsetPagesUnalignable": 0,
+  "srcsetArtifactsRemoved": 8,
+  "srcsetAssetsDownloaded": 33,
+  "srcsetAssetsFailed": 0,
+  "remainingExternalHosts": [
+    "analytics.wpmucdn.com",
+    "developers.cloudflare.com",
+    "hb.wpmucdn.com",
+    "static.cloudflareinsights.com",
+    "widgets.gc.com",
+    "wordpress.org",
+    "www.cloudflare.com",
+    "www.facebook.com"
+  ],
+  "gate": "run sync-runtime-assets.mjs + verify-no-legacy.mjs before cutover"
+}
