@@ -75,8 +75,8 @@ export default function PrivacyPolicy() {
           <h3 className={h3}>3.1. Messages to the Team</h3>
           <p className={p}>
             This website has no contact form. The team answers messages through its Facebook page,
-            so Facebook&apos;s own privacy policy covers what you send there. Please keep a player&apos;s
-            contact details out of public comments.
+            so Facebook&apos;s own privacy policy covers what you send there. Please keep a
+            player&apos;s contact details out of public comments.
           </p>
           <h3 className={h3}>3.2. Cookies</h3>
           <p className={p}>
