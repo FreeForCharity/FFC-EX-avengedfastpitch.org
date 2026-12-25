@@ -18,3 +18,13 @@ test('an unknown address leads back home', async ({ page }) => {
   await expect(page.locator('#main-content a').first()).toBeVisible()
   await expect(page.locator('#ffc-standard-footer')).toHaveCount(1)
 })
+
+test('added pages show their text on white', async ({ page }) => {
+  for (const path of ['/privacy-policy/', '/team-login/']) {
+    await page.goto(path)
+    await expect(page.locator('#ffc-policy-content')).toHaveCSS(
+      'background-color',
+      'rgb(255, 255, 255)'
+    )
+  }
+})
