@@ -11,6 +11,12 @@ A focused Next.js template that gives nonprofit websites a professional footer, 
 The "Manage this site" link in the website footer points here. Anyone on the charity's team who
 wants to change the website starts with this section.
 
+> **This is a copy.** avengedfastpitch.org still runs on WordPress. This repository holds a copy of
+> its public pages, taken on December 25, 2026 and shown at
+> <https://freeforcharity.github.io/FFC-EX-avengedfastpitch.org/index.html>. A change made here does
+> not change avengedfastpitch.org. Team accounts, photo uploads and the automatic GameChanger
+> schedule are not part of the copy.
+
 ### Site owners: the charity's staff and board
 
 You decide what the site says. You do not need to know any code. You describe a change in plain

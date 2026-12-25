@@ -7,7 +7,7 @@ import TermsPage from '../../src/app/terms-of-service/page'
 import VulnDisclosurePage from '../../src/app/vulnerability-disclosure-policy/page'
 import SecurityAckPage from '../../src/app/security-acknowledgements/page'
 import DonationPolicyPage from '../../src/app/donation-policy/page'
-import { PENDING_TEXT, charityName, isPending, siteConfig } from '../../src/lib/site.config'
+import { charityName, isPending, siteConfig } from '../../src/lib/site.config'
 
 /**
  * The policy pages a site publishes as its OWN must be about that site's
@@ -145,7 +145,7 @@ describe('policies this site publishes as its own', () => {
     // must not fall back to any other organization's address.
     if (isPending('email')) {
       expect(mailtos).toEqual([])
-      expect(container.textContent).toContain(PENDING_TEXT)
+      expect(container.textContent).toContain('our Facebook page')
       return
     }
     expect(mailtos.length).toBeGreaterThan(0)
@@ -164,7 +164,7 @@ describe('policies this site publishes as its own', () => {
     // must not fall back to any other organization's address.
     if (isPending('email')) {
       expect(mailtos).toEqual([])
-      expect(container.textContent).toContain(PENDING_TEXT)
+      expect(container.textContent).toContain('our Facebook page')
       return
     }
     expect(mailtos.length).toBeGreaterThan(0)

@@ -7,7 +7,11 @@ import { PENDING_TEXT, siteConfig } from '../../src/lib/site.config'
 // the visible "awaiting information" text while the charity has not supplied
 // one, and never an empty mailto: link.
 describe('ContactEmail', () => {
-  const original = { contactEmail: siteConfig.contactEmail, pending: siteConfig.pending }
+  const original = {
+    contactEmail: siteConfig.contactEmail,
+    pending: siteConfig.pending,
+    social: siteConfig.social,
+  }
   afterEach(() => {
     Object.assign(siteConfig, original)
   })
@@ -24,9 +28,21 @@ describe('ContactEmail', () => {
   it('shows the placeholder as plain text while the email is pending', () => {
     siteConfig.contactEmail = ''
     siteConfig.pending = ['email']
+    siteConfig.social = []
     const { container } = render(<ContactEmail className="x" />)
     expect(screen.getByText(PENDING_TEXT).closest('a')).toBeNull()
     expect(container.querySelector('a')).toBeNull()
+  })
+
+  it('points to the Facebook page when the charity answers messages there', () => {
+    siteConfig.contactEmail = ''
+    siteConfig.pending = ['email']
+    siteConfig.social = [{ label: 'Facebook', href: 'https://www.facebook.com/example' }]
+    render(<ContactEmail className="x" />)
+    expect(screen.getByRole('link', { name: 'our Facebook page' })).toHaveAttribute(
+      'href',
+      'https://www.facebook.com/example'
+    )
   })
 
   it('renders no link and no placeholder for an empty email that is not pending', () => {

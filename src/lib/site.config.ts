@@ -197,21 +197,21 @@ export const siteConfig: SiteConfig = {
   name: 'Avenged Fastpitch',
   tagline: 'Avenged Fastpitch',
   mission:
-    'Join us as we empower athletes to excel both on and off the field, fostering a community of passion, dedication, and sportsmanship. Avenged Fastpitch is ded ...',
+    'Join us as we empower athletes to excel both on and off the field, fostering a community of passion, dedication, and sportsmanship.',
   // Empty = the footer's Donate / Volunteer links email contactEmail instead.
   donationUrl: '',
   volunteerUrl: '',
   description:
-    'Join us as we empower athletes to excel both on and off the field, fostering a community of passion, dedication, and sportsmanship. Avenged Fastpitch is ded ...',
+    'Join us as we empower athletes to excel both on and off the field, fostering a community of passion, dedication, and sportsmanship.',
   shortDescription:
-    'Join us as we empower athletes to excel both on and off the field, fostering a community of passion, dedication, and sportsmanship. Avenged Fastpitch is ded ...',
+    'Join us as we empower athletes to excel both on and off the field, fostering a community of passion, dedication, and sportsmanship.',
   url: 'https://freeforcharity.github.io',
   twitterHandle: '',
   contactEmail: '',
   keywords: ['Avenged Fastpitch'],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
-  social: [],
+  social: [{ label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61580079372551' }],
   ein: '',
   phone: { display: '', tel: '' },
   addresses: [],
@@ -225,17 +225,7 @@ export const siteConfig: SiteConfig = {
   // parentOrg is intentionally unset: this template is for standalone
   // charities by default. Set it only for a genuine "a project of"
   // fiscal-sponsorship relationship.
-  pending: [
-    'email',
-    'phone',
-    'address',
-    'ein',
-    'guidestar',
-    'social',
-    'team',
-    'donationUrl',
-    'volunteerUrl',
-  ],
+  pending: ['email', 'phone', 'address', 'ein', 'guidestar', 'team', 'donationUrl', 'volunteerUrl'],
 }
 
 function configuredBasePath(): string {
@@ -378,6 +368,11 @@ function linkOrEmail(url: string, subject: string): string {
 /** True when `field` is listed in `siteConfig.pending`. */
 export function isPending(field: PendingField): boolean {
   return siteConfig.pending?.includes(field) ?? false
+}
+
+/** The charity's own Facebook page, where it answers messages; '' if it has none. */
+export function facebookUrl(): string {
+  return siteConfig.social.find((link) => link.label === 'Facebook')?.href ?? ''
 }
 
 /** Footer Donate link: `donationUrl`, else an email to the charity. */

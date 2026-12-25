@@ -29,7 +29,8 @@ export default function ContactDetails({ heading }: { heading?: string }) {
           this website
         </li>
         <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-          <strong>Email:</strong> <ContactEmail className="text-[#0062cc] underline" />
+          <strong>{siteConfig.contactEmail.trim() ? 'Email' : 'Messages'}:</strong>{' '}
+          <ContactEmail className="text-[#0062cc] underline" />
         </li>
         {tel && display && (
           <li className="text-[14px] text-[#666] leading-[24px] font-[500]">

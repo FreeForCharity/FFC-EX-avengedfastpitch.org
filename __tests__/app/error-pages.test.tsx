@@ -6,7 +6,7 @@ import { render, screen, fireEvent } from '@testing-library/react'
 
 import NotFound, { metadata as notFoundMeta } from '../../src/app/not-found'
 import ErrorBoundaryPage from '../../src/app/error'
-import { PENDING_TEXT, isPending, siteConfig } from '../../src/lib/site.config'
+import { isPending, siteConfig } from '../../src/lib/site.config'
 
 const root = process.cwd()
 
@@ -77,7 +77,7 @@ describe('not-found page (app/not-found.tsx)', () => {
 
     // A pending email is empty: the placeholder shows, and no empty mailto: link.
     if (isPending('email')) {
-      expect(screen.getByText(PENDING_TEXT).closest('a')).toBeNull()
+      expect(screen.getByText('our Facebook page')).toBeInTheDocument()
       expect(container.querySelector('a[href^="mailto:"]')).toBeNull()
       return
     }

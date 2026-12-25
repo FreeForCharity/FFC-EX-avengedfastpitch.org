@@ -1,6 +1,6 @@
 import React from 'react'
 import { render, screen } from '@testing-library/react'
-import { PENDING_TEXT, isPending, siteConfig } from '../../src/lib/site.config'
+import { isPending, siteConfig } from '../../src/lib/site.config'
 
 // Import page components and their metadata exports
 import DonationPolicyPage, { metadata as donationMeta } from '../../src/app/donation-policy/page'
@@ -84,7 +84,7 @@ describe('Policy page rendering', () => {
     expect(container.textContent).toContain(
       siteConfig.taxStatusLabel.trim()
         ? `${siteConfig.name} is a qualified 501(c)(3) nonprofit organization${einClause}.`
-        : `${siteConfig.name}${einClause} has not yet received IRS recognition`
+        : `${siteConfig.name}${einClause} makes no statement here about its tax status`
     )
   })
 
@@ -101,7 +101,7 @@ describe('Policy page rendering', () => {
         expect(container.textContent).toContain(
           taxStatusLabel
             ? `${siteConfig.name} is a qualified 501(c)(3) nonprofit organization.`
-            : `${siteConfig.name} has not yet received IRS recognition`
+            : `${siteConfig.name} makes no statement here about its tax status`
         )
         unmount()
       }
@@ -200,7 +200,7 @@ describe('Policy page rendering', () => {
     // A pending email is empty: the placeholder shows, and no empty mailto: link.
     // The email appears twice: in the Refunds section and in Contact Us.
     if (isPending('email')) {
-      for (const note of screen.getAllByText(PENDING_TEXT)) expect(note.closest('a')).toBeNull()
+      expect(screen.getAllByText('our Facebook page').length).toBeGreaterThan(0)
       expect(container.querySelector('a[href^="mailto:"]')).toBeNull()
       return
     }
