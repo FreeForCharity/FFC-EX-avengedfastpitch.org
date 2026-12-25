@@ -13,8 +13,8 @@ test('search says so when nothing matches', async ({ page }) => {
   await expect(page.locator('#ffc-results')).toContainText('No Results Found')
 })
 
-test('an unknown address shows the site menu', async ({ page }) => {
+test('an unknown address leads back home', async ({ page }) => {
   await page.goto('/404.html')
-  await expect(page.locator('header a').first()).toBeVisible()
+  await expect(page.locator('#main-content a').first()).toBeVisible()
   await expect(page.locator('#ffc-standard-footer')).toHaveCount(1)
 })
