@@ -236,6 +236,7 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
     block +
     liftRelativeUrls(shell.slice(region[1]), depth);
   const title = titleOf(policyHtml);
+  const about = /<meta\b[^>]*name=["']description["'][^>]*>/i.exec(String(policyHtml));
   if (title) out = out.replace(/<title[^>]*>[\s\S]*?<\/title>/i, () => `<title>${title}</title>`);
   // The shell is the home page: its canonical and description describe `/`.
   out = out.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '');
@@ -251,7 +252,7 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
   if (route) {
     out = out.replace(
       /<\/title>/i,
-      () => `</title><link rel="canonical" href="/${route}${depthOverride === 0 ? '' : '/'}">`,
+      () => `</title><link rel="canonical" href="/${route}${depthOverride === 0 ? '' : '/'}">${about ? about[0] : ''}`,
     );
   }
   return out;

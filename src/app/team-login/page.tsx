@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
-import { facebookUrl, siteUrl } from '@/lib/site.config'
+import { pageMetadata } from '@/lib/pageMetadata'
+import { facebookUrl } from '@/lib/site.config'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Team Login',
   description: 'Where Avenged Fastpitch players, families and coaches sign in.',
-  alternates: { canonical: siteUrl('/team-login') },
-}
+  path: '/team-login',
+})
 
 export default function TeamLoginPage() {
   return (

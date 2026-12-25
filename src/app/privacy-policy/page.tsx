@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { siteConfig, siteUrl } from '@/lib/site.config'
+import { charityName, siteConfig, siteUrl } from '@/lib/site.config'
 import { pageMetadata } from '@/lib/pageMetadata'
 import ContactDetails from '@/components/policy/ContactDetails'
 import SupportingOrgDisclosure from '@/components/policy/SupportingOrgDisclosure'
@@ -8,7 +8,7 @@ import ContactEmail from '@/components/policy/ContactEmail'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Privacy Policy',
-  description: `Privacy Policy for ${siteConfig.name}`,
+  description: `Privacy Policy for ${charityName}`,
   path: '/privacy-policy',
 })
 
@@ -36,7 +36,7 @@ export default function PrivacyPolicy() {
             </li>
           </ol>
           <p className={p}>
-            At {siteConfig.name}, accessible from{' '}
+            At {charityName}, accessible from{' '}
             {/* siteUrl(), not siteConfig.url -- see ContactDetails: the origin alone drops the GitHub Pages base path and links off this site. */}
             <a href={siteUrl('/')} className="text-[#0062cc] underline">
               {siteUrl('/')}
@@ -60,8 +60,8 @@ export default function PrivacyPolicy() {
             </a>
           </p>
           <p className={p}>
-            {siteConfig.name} is the organization responsible for this website and for the personal
-            data described in this policy.
+            {charityName} is the organization responsible for this website and for the personal data
+            described in this policy.
           </p>
           <SupportingOrgDisclosure />
           {/* Section 3 */}
@@ -246,10 +246,10 @@ export default function PrivacyPolicy() {
             supplements the rest of this policy.
           </p>
           <p className={p}>
-            <strong>We do not sell or share your personal information.</strong> {siteConfig.name}{' '}
-            has not sold it, or shared it for advertising, in the preceding 12 months, and this
-            website loads no advertising tags. We do not knowingly collect or sell the personal
-            information of anyone under 16.
+            <strong>We do not sell or share your personal information.</strong> {charityName} has
+            not sold it, or shared it for advertising, in the preceding 12 months, and this website
+            loads no advertising tags. We do not knowingly collect or sell the personal information
+            of anyone under 16.
           </p>
           <p className={p}>
             <strong>Your rights.</strong> You have the right to: know what personal information we

@@ -90,7 +90,8 @@ export default function DonationPolicy() {
           <h2 className={h2}>Receipts and Acknowledgment</h2>
           <p>
             Venmo and PayPal send their own payment confirmation. Please keep it with your records,
-            and contact us if you need an acknowledgment from the team.
+            and contact us if you need{' '}
+            {taxExempt ? 'a receipt for tax purposes' : 'an acknowledgment'} from the team.
           </p>
 
           <h2 className={h2}>Refunds</h2>

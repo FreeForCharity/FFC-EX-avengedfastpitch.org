@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
-import { siteConfig } from '@/lib/site.config'
+import { charityName } from '@/lib/site.config'
 import ContactDetails from '@/components/policy/ContactDetails'
 import Link from 'next/link'
 import { pageMetadata } from '@/lib/pageMetadata'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Cookie Policy',
-  description: `Cookie Policy for ${siteConfig.name}`,
+  description: `Cookie Policy for ${charityName}`,
   path: '/cookie-policy',
 })
 
@@ -52,7 +52,7 @@ export default function CookiePolicy() {
             </li>
           </ol>
           <p className={p}>
-            When you visit the {siteConfig.name} website, we use one cookie, to remember your cookie
+            When you visit the {charityName} website, we use one cookie, to remember your cookie
             consent preferences. We do not use cookies for analytics, advertising or tracking.
           </p>
           {/* Section 3 */}
