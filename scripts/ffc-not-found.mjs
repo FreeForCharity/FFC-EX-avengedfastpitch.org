@@ -19,8 +19,10 @@ const page = readFileSync(
 const home = readFileSync(join(outDir, 'index.html'), 'utf8')
 const strip = /<footer id="ffc-standard-footer"[\s\S]*(?=<\/body>)/.exec(home)
 if (!strip) throw new Error('ffc-not-found: the home page has no Free For Charity footer')
+// The page behind it is near black, so the grey links need a light strip.
+const footer = strip[0].replace(/style="/, 'style="background:#fff;')
 const html = page
-  .replace('</body>', () => `${strip[0]}</body>`)
+  .replace('</body>', () => `${footer}</body>`)
   .replace(
     /\b(href|src)="(?![a-z]+:|#|\/)(?:\.\/)?([^"]*)"/g,
     (_, attr, path) => `${attr}="${base}${path}"`

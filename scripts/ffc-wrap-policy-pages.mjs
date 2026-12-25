@@ -225,11 +225,15 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
   if (!body || !region) return null;
   // A theme's page background photo sits behind the content region, which the
   // site's own pages cover with white sections. Without one the text is unreadable.
-  const overPhoto = /body\.custom-background\s*\{[^}]*background-image\s*:\s*url/i.test(shell);
+  // This site's page background is near black under those sections, so the text
+  // always gets a white band of its own, and its lists get their markers back.
   const block =
+    `<style>#${WRAP_MARKER} ol{list-style:decimal;padding-left:1.6em}` +
+    `#${WRAP_MARKER} ul{list-style:disc;padding-left:1.6em}` +
+    `#${WRAP_MARKER} ol>li>h2{display:inline}</style>` +
+    `<div style="background:#fff;overflow:hidden">` +
     `<div id="${WRAP_MARKER}" style="max-width:860px;margin:40px auto;` +
-    `padding:${overPhoto ? '30px 20px;background:#fff' : '0 20px'};` +
-    `line-height:1.7">${body}</div>`;
+    `padding:0 20px;background:#fff;line-height:1.7">${body}</div></div>`;
   // Lift only the shell's own URLs; the policy body's links are root-relative.
   let out =
     liftRelativeUrls(shell.slice(0, region[0]), depth) +
