@@ -11,17 +11,16 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-        with: { repository: FreeForCharity/FFC-Cloudflare-Automation, path: hub }
-      - uses: actions/setup-node@v4
-        with: { node-version: 24 }
-      - name: Fresh copy of Avenged Fastpitch
+      - name: Search and not-found pages, and the old Green Recon WordPress
         run: |
-          sudo apt-get -qq update && sudo apt-get -qq install -y httrack >/dev/null
-          cd hub; npm i --no-save --no-audit playwright >/dev/null; npx playwright install --with-deps chromium >/dev/null
-          mkdir -p "$GITHUB_WORKSPACE/out"; node scripts/clone-site-static.mjs --domain avengedfastpitch.org --out "$GITHUB_WORKSPACE/out/avenged" --timeout 600 > "$GITHUB_WORKSPACE/out/avenged.log" 2>&1 || echo failed
-          node scripts/sync-runtime-assets.mjs --domain avengedfastpitch.org --dir "$GITHUB_WORKSPACE/out/avenged/avengedfastpitch.org" >> "$GITHUB_WORKSPACE/out/avenged.log" 2>&1 || echo failed
-          tail -60 "$GITHUB_WORKSPACE/out/avenged.log"
+          mkdir -p out/pages out/greenrecon-old; cd out/pages; b=https://avengedfastpitch.org
+          n=0; for u in "/?s=coaches" "/?s=" "/?s=zzqqxx" "/?s=schedule" "/?s=team" "/zz-not-here/" "/?avenged_portal=profile" "/players/" "/schedule/"; do n=$((n+1)); curl -sSL -m 40 -o $n.html -w "$n $u %{http_code} %{url_effective}\n" "$b$u" >> list.txt; sleep 2; done
+          cat *.html | grep -oE "(https://avengedfastpitch.org)?/wp-(content|includes)/[^\"' )<>\\\\]+\.(css|js|png|jpg|jpeg|webp|svg|woff2?|ttf)" | sed 's#https://avengedfastpitch.org##' | sort -u > assets.txt
+          while read -r a; do mkdir -p "files$(dirname "$a")"; curl -sS -m 30 -o "files$a" "$b$a"; sleep 0.2; done < assets.txt
+          for u in robots.txt sitemap.xml page-sitemap.xml sitemaps.xml "wp-json/wp/v2/pages?per_page=100&_fields=slug,link,title,modified,date"; do curl -sS -m 30 -o "$(echo "$u" | tr '/?&=,' '_____')" "$b/$u"; done
+          cd ../greenrecon-old; r="--resolve greenrecon.org:443:192.64.86.202"
+          for t in pages posts media categories comments; do curl -sk -m 30 $r -o $t.json "https://greenrecon.org/wp-json/wp/v2/$t?per_page=100"; done
+          curl -sk -m 30 $r -o home.html https://greenrecon.org/; curl -sS -m 40 -o rdap.json https://rdap.publicinterestregistry.org/rdap/domain/greenrecon.org || true
       - uses: actions/checkout@v4
         with: { path: me }
       - name: Keep the copy on this branch
