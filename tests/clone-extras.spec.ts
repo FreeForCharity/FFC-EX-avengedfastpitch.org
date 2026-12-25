@@ -42,3 +42,47 @@ test('added pages show their text on white', async ({ page }) => {
     )
   }
 })
+
+test('the saved schedule shows until a GameChanger widget is set', async ({ page }) => {
+  await page.route('**/ffc-schedule.js', async (route) => {
+    const response = await route.fetch()
+    const body = (await response.text()).replace(/var widgetId = '[^']*'/, "var widgetId = ''")
+    await route.fulfill({ response, body })
+  })
+  for (const path of ['/', '/schedule/']) {
+    await page.goto(path)
+    await expect(page.locator('.avs-calendar')).toBeVisible()
+    await expect(page.locator('#ffc-live-schedule')).toHaveCount(0)
+  }
+})
+
+test('a GameChanger widget replaces the saved schedule, and falls back to it', async ({ page }) => {
+  let reachable = true
+  await page.route('**/ffc-schedule.js', async (route) => {
+    const response = await route.fetch()
+    const body = (await response.text()).replace(
+      /var widgetId = '[^']*'/,
+      "var widgetId = 'test-id'"
+    )
+    await route.fulfill({ response, body })
+  })
+  await page.route('https://widgets.gc.com/**', (route) =>
+    reachable
+      ? route.fulfill({
+          contentType: 'text/javascript',
+          body: 'window.GC={scoreboard:{init:function(o){document.querySelector(o.target).textContent="live "+o.widgetId}}}',
+        })
+      : route.abort()
+  )
+  for (const path of ['/', '/schedule/']) {
+    reachable = true
+    await page.goto(path)
+    await expect(page.locator('#ffc-live-schedule')).toHaveText('live test-id')
+    await expect(page.locator('.avs-calendar')).toBeHidden()
+
+    reachable = false
+    await page.goto(path)
+    await expect(page.locator('#ffc-live-schedule')).toHaveCount(0)
+    await expect(page.locator('.avs-calendar')).toBeVisible()
+  }
+})
