@@ -64,9 +64,8 @@ export default function DonationPolicy() {
           ) : (
             <p>
               {name}
-              {einClause} has not yet received IRS recognition as a 501(c)(3) organization, so
-              donations may not be tax-deductible. Please consult a tax advisor before claiming a
-              deduction.
+              {einClause} makes no statement here about its tax status, so donations may not be
+              tax-deductible. Please ask the team and a tax advisor before claiming a deduction.
             </p>
           )}
 
@@ -78,10 +77,10 @@ export default function DonationPolicy() {
 
           <h2 className={h2}>Gifts We Accept</h2>
           <p>
-            {name} gratefully accepts gifts of money through its donation page and by the other
-            methods it offers. Gifts of securities, real estate, vehicles or other property, and
-            in-kind goods or services are considered case by case: please contact us before making
-            one so we can confirm we are able to accept it.
+            {name} accepts gifts of money through the Venmo and PayPal accounts named on the
+            Sponsors page. This website itself takes no payments. Gifts of securities, real estate,
+            vehicles or other property, and in-kind goods or services are considered case by case:
+            please contact us before making one so we can confirm we are able to accept it.
           </p>
           <p>
             {name} may decline any gift that does not fit its mission, that it cannot use or manage
@@ -90,10 +89,9 @@ export default function DonationPolicy() {
 
           <h2 className={h2}>Receipts and Acknowledgment</h2>
           <p>
-            Donations are processed securely through our payment partners. You will receive a
-            {taxExempt ? ' receipt for tax purposes' : ' receipt'} by email after your donation is
-            processed; gifts made by mail or in person are acknowledged in writing. Please keep your
-            receipt with your records. If you do not receive one, or need a copy, contact us.
+            Venmo and PayPal send their own payment confirmation. Please keep it with your records,
+            and contact us if you need{' '}
+            {taxExempt ? 'a receipt for tax purposes' : 'an acknowledgment'} from the team.
           </p>
 
           <h2 className={h2}>Refunds</h2>
@@ -114,9 +112,9 @@ export default function DonationPolicy() {
           <h2 className={h2}>Donor Privacy</h2>
           <p>
             Information you give us when you donate is used to process and acknowledge your gift and
-            to keep the records the law requires. It is stored securely and is not shared with third
-            parties except the payment partners that process your donation, or as required by law.
-            Our <Link href="/privacy-policy">Privacy Policy</Link> explains how we handle personal
+            to keep the records the law requires. It is not shared with third parties except the
+            payment partners that process your donation, or as required by law. Our{' '}
+            <Link href="/privacy-policy">Privacy Policy</Link> explains how we handle personal
             information.
           </p>
 
